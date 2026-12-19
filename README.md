@@ -1,6 +1,8 @@
-# dsh-liquid-inference
+# Architect Inference for DeepSeek Harness
 
-[Liquid Inference](https://liquidinference.ai) for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): a `liquid` model route plus read-only market tools.
+[Architect Inference](https://architect.co/inference/) for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): a `liquid` model route plus read-only market tools. Architect Inference is an auction exchange for LLM inference, from [Architect](https://architect.co). It auctions each request, fixes a price cap before the first token and charges for the tokens used.
+
+The package is `dsh-liquid-inference`. The route `liquid`, the `LIQUID_API_KEY` variable, the `liquid.auto` model and the `liquid_*` tools keep their names, so an existing profile keeps working. The guide is [DeepSeek Harness plugin](https://architect.co/inference/docs/plugin-deepseek-harness).
 
 ## Install
 
@@ -26,7 +28,7 @@ cd liquid-dsh-plugin && pnpm install && pnpm pack
 dsh plugin --profile web add ./dsh-liquid-inference-0.1.0.tgz
 ```
 
-Pick **Liquid Auto** (`liquid.auto`) in the model picker.
+Pick **Arc Auto** (`liquid.auto`) in the model picker.
 
 ## What it adds
 
@@ -55,3 +57,21 @@ Full prompts and tool results go to `router.inference.ai.exchange`, which forwar
 
 - The patch replaces the `llm-pi-ai` row's whole `config`. If another bundle also configures pi-ai providers, restate them in your profile's `cordis.patch.yml`.
 - Develop: `pnpm install && pnpm run check`. Commit the rebuilt `lib/` with source changes (CI fails on a stale one). `pnpm run test:install` packs the bundle, installs the tarball into an isolated profile of a real dsh (`DSH_VERSION` picks the release, default `next`) and boots it; it needs network access.
+
+## Links
+
+- [Architect Inference](https://architect.co/inference/): the exchange.
+- [Documentation](https://architect.co/inference/docs): guides for each app and API.
+- [Models](https://architect.co/inference/models): the models on the exchange and their prices.
+
+Other open-source tools for Architect Inference:
+
+| Repository | What it is |
+| --- | --- |
+| [arc-cli](https://github.com/architect-xyz/arc-cli) | The `arc` command. It runs a coding agent on the exchange. |
+| [liquid-inference-guide](https://github.com/architect-xyz/liquid-inference-guide) | Setup guides, agent skills and reference provider code. |
+| [ai-sdk-provider](https://github.com/architect-xyz/ai-sdk-provider) | The provider for the Vercel AI SDK. |
+| [openclaw-liquid-inference](https://github.com/architect-xyz/openclaw-liquid-inference) | The plugin for OpenClaw. |
+| [hermes-liquid-inference](https://github.com/architect-xyz/hermes-liquid-inference) | The plugin for Hermes Agent. |
+| [liquid-dify-plugin](https://github.com/architect-xyz/liquid-dify-plugin) | The plugin for Dify. |
+| [comfyui-liquid-inference](https://github.com/architect-xyz/comfyui-liquid-inference) | The image and video nodes for ComfyUI. |
