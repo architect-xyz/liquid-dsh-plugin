@@ -28,7 +28,7 @@ export function createTools(client: LiquidClient) {
     defineTool({
       name: 'liquid_get_book',
       description:
-        'List resting offers on the Liquid Inference exchange (anonymised, cheapest generation rate first): '
+        'List resting offers on the Architect Inference exchange (anonymised, cheapest generation rate first): '
         + 'model, kind, region, per-Mtok rates, latency commitments. Free; no key needed.',
       parameters: {
         model: { type: 'string', description: 'Keep offers whose model id contains this text' },

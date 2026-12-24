@@ -1,10 +1,11 @@
 # Layer applied when a profile lists this bundle.
 #
 # 1. `llm-pi-ai` is mounted dormant by @deepseek-ai/dsh-base; supplying a
-#    `liquid` provider profile registers the route. Liquid speaks OpenAI Chat
-#    Completions at /v1, so no custom adapter is needed. The key resolves per
-#    request from LIQUID_API_KEY; `x-liquid-cap-usd` locks the most any one
-#    request can cost, before the first token. Set LIQUID_CAP_USD to change it.
+#    `liquid` provider profile registers the route. Architect Inference speaks
+#    OpenAI Chat Completions at /v1, so no custom adapter is needed. The key
+#    resolves per request from LIQUID_API_KEY; `x-liquid-cap-usd` locks the
+#    most any one request can cost, before the first token. Set LIQUID_CAP_USD
+#    to change it.
 #    A patch replaces the row's whole `config`, so another bundle's pi-ai
 #    providers must be restated in the profile's own cordis.patch.yml.
 # 2. `liquid-tools` mounts the read-only market tools.
@@ -17,7 +18,7 @@
   config:
     providers:
       liquid:
-        displayName: Liquid Inference
+        displayName: Architect Inference
         api: openai-completions
         baseURL: https://router.inference.ai.exchange/v1
         apiKeyEnv: LIQUID_API_KEY
@@ -25,37 +26,37 @@
           x-liquid-cap-usd: !!js process.env.LIQUID_CAP_USD ?? '1'
         models:
           - id: liquid.auto
-            name: Liquid Auto
+            name: Arc Auto
             contextWindow: 10000000
             maxTokens: 1048576
             input: [text, image]
             reasoningEfforts: { off: , low: low, medium: medium, high: high }
           - id: liquid.auto:cheapest
-            name: Liquid Auto (cheapest)
+            name: Arc Auto (cheapest)
             contextWindow: 10000000
             maxTokens: 1048576
             input: [text, image]
             reasoningEfforts: { off: , low: low, medium: medium, high: high }
           - id: liquid.auto:economy
-            name: Liquid Auto (economy)
+            name: Arc Auto (economy)
             contextWindow: 10000000
             maxTokens: 1048576
             input: [text, image]
             reasoningEfforts: { off: , low: low, medium: medium, high: high }
           - id: liquid.auto:balanced
-            name: Liquid Auto (balanced)
+            name: Arc Auto (balanced)
             contextWindow: 10000000
             maxTokens: 1048576
             input: [text, image]
             reasoningEfforts: { off: , low: low, medium: medium, high: high }
           - id: liquid.auto:premium
-            name: Liquid Auto (premium)
+            name: Arc Auto (premium)
             contextWindow: 10000000
             maxTokens: 1048576
             input: [text, image]
             reasoningEfforts: { off: , low: low, medium: medium, high: high }
           - id: deepseek-v4-flash
-            name: DeepSeek V4 Flash (via Liquid)
+            name: DeepSeek V4 Flash (via Architect Inference)
             contextWindow: 1048576
             maxTokens: 65536
             reasoningEfforts: { off: , low: low, medium: medium, high: high }

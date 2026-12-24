@@ -1,5 +1,5 @@
 /**
- * Thin typed client for the Liquid Inference REST API. Market reads are public;
+ * Thin typed client for the Architect Inference REST API. Market reads are public;
  * job receipts need a buyer key. Spec: GET {baseURL}/v1/openapi.json.
  */
 
@@ -13,7 +13,7 @@ export interface LiquidClientOptions {
 
 export class LiquidApiError extends Error {
   constructor(readonly status: number, readonly path: string, detail: string) {
-    super(`Liquid ${path} failed with ${status}: ${detail}`)
+    super(`Architect Inference ${path} failed with ${status}: ${detail}`)
     this.name = 'LiquidApiError'
   }
 }

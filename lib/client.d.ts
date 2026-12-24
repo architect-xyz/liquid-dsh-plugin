@@ -1,5 +1,5 @@
 /**
- * Thin typed client for the Liquid Inference REST API. Market reads are public;
+ * Thin typed client for the Architect Inference REST API. Market reads are public;
  * job receipts need a buyer key. Spec: GET {baseURL}/v1/openapi.json.
  */
 export interface LiquidClientOptions {
